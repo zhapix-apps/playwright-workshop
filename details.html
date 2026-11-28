@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Portal | Profile Details</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#1d2939;font:15px/1.5 Arial,sans-serif}
+header{background:#172b4d;color:white;padding:20px max(20px,calc((100% - 980px)/2))}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;color:#dbe5f5}
+main{max-width:980px;margin:26px auto;padding:0 18px}
+.panel{background:white;border:1px solid #dce3ee;border-radius:12px;padding:22px;margin-bottom:18px}
+h2{margin:0 0 6px;color:#172b4d;font-size:20px}.sub{color:#667085;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+label{display:block;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white}
+textarea{min-height:85px;resize:vertical}
+.choice{display:inline-flex;align-items:center;gap:7px;margin:8px 16px 4px 0}
+.choice input{width:auto}.choice label{display:inline;margin:0;font-weight:normal}
+button{border:0;border-radius:7px;background:#3157a4;color:white;padding:10px 15px;font:inherit;cursor:pointer;margin-top:15px}
+button.secondary{background:#e9eef7;color:#243b61}
+.status{margin-top:12px;padding:10px;background:#edf8f1;color:#176b45;border-radius:7px;min-height:40px}
+.employee-card{border:1px solid #dce3ee;border-radius:9px;padding:14px;margin:10px 0;max-width:520px}
+.employee-card h3{margin:0 0 4px}.employee-card p{margin:4px 0;color:#667085}
+.field-pair{max-width:520px}
+.small{font-size:12px;color:#667085}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Employee Profile</h1>
+  <p id="welcome-message">Complete your employee details below.</p>
+</header>
+
+<main>
+  <section class="panel" id="personal-details">
+    <h2>Personal details</h2>
+    <p class="sub">Enter your information and save the profile.</p>
+
+    <form id="details-form">
+      <div class="grid">
+        <div>
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="fullName" type="text" placeholder="Enter full name">
+        </div>
+        <div>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="Enter email address">
+        </div>
+        <div>
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="Enter phone number">
+        </div>
+        <div>
+          <label for="employee-id">Employee ID</label>
+          <input id="employee-id" name="employeeId" type="text" placeholder="Enter employee ID">
+        </div>
+        <div>
+          <label for="department">Department</label>
+          <select id="department" name="department">
+            <option value="">Select department</option>
+            <option value="QA">Quality Assurance</option>
+            <option value="Development">Development</option>
+            <option value="Operations">Operations</option>
+            <option value="HR">Human Resources</option>
+          </select>
+        </div>
+        <div>
+          <label for="location">Office location</label>
+          <select id="location" name="location">
+            <option value="">Select location</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Coimbatore">Coimbatore</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Kochi">Kochi</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Work mode</label>
+      <div>
+        <span class="choice"><input id="mode-office" type="radio" name="workMode" value="Office"><label for="mode-office">Office</label></span>
+        <span class="choice"><input id="mode-hybrid" type="radio" name="workMode" value="Hybrid"><label for="mode-hybrid">Hybrid</label></span>
+        <span class="choice"><input id="mode-remote" type="radio" name="workMode" value="Remote"><label for="mode-remote">Remote</label></span>
+      </div>
+
+      <div>
+        <span class="choice"><input id="skill-playwright" type="checkbox" name="skills" value="Playwright"><label for="skill-playwright">Playwright</label></span>
+        <span class="choice"><input id="skill-api" type="checkbox" name="skills" value="API Testing"><label for="skill-api">API Testing</label></span>
+        <span class="choice"><input id="skill-manual" type="checkbox" name="skills" value="Manual Testing"><label for="skill-manual">Manual Testing</label></span>
+      </div>
+
+      <label for="comments">Additional comments</label>
+      <textarea id="comments" name="comments" placeholder="Enter comments"></textarea>
+
+      <button type="submit" id="save-details">Save details</button>
+      <button type="reset" class="secondary" id="reset-details">Reset form</button>
+      <div id="save-message" class="status" role="status" aria-live="polite">Your details have not been saved.</div>
+    </form>
+  </section>
+
+  <section class="panel" id="team-section">
+    <h2>Team members</h2>
+    <p class="sub">Each employee card is a parent. The employee name, department text and View Profile button are child elements.</p>
+
+    <article class="employee-card" data-testid="employee-card-asha">
+      <h3>Asha Raman</h3>
+      <p>Department: Quality Assurance</p>
+      <p>Location: Chennai</p>
+      <button type="button" class="view-profile" onclick="showTeamMember('Asha Raman')">View Profile</button>
+    </article>
+
+    <article class="employee-card" data-testid="employee-card-ravi">
+      <h3>Ravi Kumar</h3>
+      <p>Department: Development</p>
+      <p>Location: Coimbatore</p>
+      <button type="button" class="view-profile" onclick="showTeamMember('Ravi Kumar')">View Profile</button>
+    </article>
+
+    <div id="team-message" class="status" role="status">No team member selected.</div>
+  </section>
+
+  <section class="panel" id="account-section">
+    <h2>Account settings</h2>
+    <p class="sub">The username and recovery email inputs share the same parent container. Use one field to navigate to its parent, then locate its sibling.</p>
+    <div class="field-pair" id="account-fields">
+      <label for="account-username">Account username</label>
+      <input id="account-username" type="text" placeholder="Enter account username">
+      <label for="recovery-email">Recovery email</label>
+      <input id="recovery-email" type="email" placeholder="Enter recovery email">
+    </div>
+    <button type="button" id="update-account" onclick="updateAccount()">Update account</button>
+    <div id="account-message" class="status" role="status">Account settings not updated.</div>
+  </section>
+
+  <section class="panel">
+    <button type="button" class="secondary" id="back-to-login" onclick="window.location.href='index.html'">Back to sign in</button>
+  </section>
+</main>
+
+<script>
+const signedInUser = sessionStorage.getItem('assessmentUsername');
+document.getElementById('welcome-message').textContent =
+  signedInUser ? 'Welcome, ' + signedInUser + '. Complete your employee details below.' :
+  'You opened this page directly. You can still use it for form automation practice.';
+
+document.getElementById('details-form').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const name = document.getElementById('full-name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const department = document.getElementById('department').value;
+  const location = document.getElementById('location').value;
+  const message = document.getElementById('save-message');
+
+  if (!name || !email || !department || !location) {
+    message.textContent = 'Please complete Full name, Email address, Department and Office location.';
+    return;
+  }
+  message.textContent = 'Details saved successfully for ' + name + '.';
+});
+
+document.getElementById('details-form').addEventListener('reset', function() {
+  document.getElementById('save-message').textContent = 'Form has been reset.';
+});
+
+function showTeamMember(name) {
+  document.getElementById('team-message').textContent = 'Viewing profile: ' + name;
+}
+function updateAccount() {
+  const username = document.getElementById('account-username').value.trim();
+  const recovery = document.getElementById('recovery-email').value.trim();
+  document.getElementById('account-message').textContent =
+    username && recovery ? 'Account updated for ' + username + '.' :
+    'Please enter both account username and recovery email.';
+}
+</script>
+</body>
+</html>
